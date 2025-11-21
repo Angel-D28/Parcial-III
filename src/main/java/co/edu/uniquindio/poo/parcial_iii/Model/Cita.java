@@ -8,6 +8,7 @@ public class Cita implements Subject{
     private Medico medicoAsignado;
     private LocalDateTime fechaHora;
     private double costo;
+    private EstrategiaCosto estrategiaCosto;
     private EstadoCita estadoCita;
     private List<Observer> observers;
 
@@ -15,7 +16,8 @@ public class Cita implements Subject{
         this.pacienteAsignado = paciente;
         this.medicoAsignado = medicoAsignado;
         this.fechaHora = fechaHora;
-        this.costo = costo;
+        this.estrategiaCosto = estrategiaCosto;
+        this.costo = estrategiaCosto.calcularCosto();
         this.estadoCita  = EstadoCita.PENDIENTE;
         this.observers = new ArrayList();
 
