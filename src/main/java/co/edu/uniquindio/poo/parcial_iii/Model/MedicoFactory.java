@@ -2,15 +2,20 @@ package co.edu.uniquindio.poo.parcial_iii.Model;
 
 public class MedicoFactory {
 
-    public static Medico createMedico(boolean tipo,
+    public static Medico createMedico(
+            boolean esEspecialista,
             String nombre,
             String apellido,
             String usuario,
-            String contraseña,
-            TipoEspecialidad especialidad){
-        if(tipo){
-            return new Especialista(especialidad, nombre, apellido, usuario, contraseña);
+            String contrasenia,
+            String telefono,
+            String email,
+            TipoEspecialidad especialidad) {
+
+        if (esEspecialista) {
+            return new Especialista(especialidad, nombre, apellido, usuario, contrasenia, telefono, email);
         }
-        return new MedicoGeneral(nombre, apellido, usuario, contraseña);
+
+        return new MedicoGeneral(nombre, apellido, usuario, contrasenia, telefono, email);
     }
 }

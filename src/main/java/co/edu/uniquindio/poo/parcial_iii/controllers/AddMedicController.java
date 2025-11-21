@@ -1,8 +1,6 @@
 package co.edu.uniquindio.poo.parcial_iii.controllers;
 
-import co.edu.uniquindio.poo.parcial_iii.Model.Clinica;
-import co.edu.uniquindio.poo.parcial_iii.Model.DataBase;
-import co.edu.uniquindio.poo.parcial_iii.Model.MedicoGeneral;
+import co.edu.uniquindio.poo.parcial_iii.Model.*;
 import co.edu.uniquindio.poo.parcial_iii.Model.Utils.Utils;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -51,17 +49,21 @@ public class AddMedicController {
             Utils.showAlert("WARNING", "All fields are required");
             return;
         }
-
-        // Assume apellido = "", usuario = nombre
-        MedicoGeneral medico = new MedicoGeneral(nombre, "", nombre, contrasenia);
-        medico.setTelefono(telefono);
-        medico.setEmail(email);
+        Medico medicoCreado = MedicoFactory.createMedico(
+                false,
+                nombre,
+                "",
+                nombre,
+                contrasenia,
+                telefono,
+                email,
+                null
+        );
 
         DataBase db = Clinica.getInstance().getDataBase();
-        db.getMedicosgenerales().add(medico);
+        db.getMedicosgenerales().add((MedicoGeneral) medicoCreado);
 
         Utils.showAlert("VERIFIED", "Medic created successfully");
-        // Go back to clinica dashboard
         Utils.replaceScene(event, "clinicaDashboard.fxml", "Clinica Dashboard");
     }
 

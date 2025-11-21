@@ -86,8 +86,6 @@ public class Utils {
             case "ERROR" -> "/co/edu/uniquindio/poo/parcial_iii/icons/error.png";
             case "WARNING" -> "/co/edu/uniquindio/poo/parcial_iii/icons/warning.png";
             case "VERIFIED" -> "/co/edu/uniquindio/poo/parcial_iii/icons/verified.png";
-            case "DAVIPLATA" -> "/co/edu/uniquindio/poo/parcial_iii/icons/daviplata.png";
-            case "NEQUI" -> "/co/edu/uniquindio/poo/parcial_iii/icons/nequi.png";
             default -> "/co/edu/uniquindio/poo/parcial_iii/icons/info.png";
         };
 

@@ -11,8 +11,10 @@ public class Especialista extends Medico implements EspecialistaComponent {
                         String nombre,
                         String apellido,
                         String usuario,
-                        String contrasenia) {
-        super(nombre, apellido, usuario, contrasenia);
+                        String contrasenia,
+                        String telefono,
+                        String email) {
+        super(nombre, apellido, usuario, contrasenia, telefono, email);
         this.especialidadPrincipal = especialidadPrincipal;
     }
 

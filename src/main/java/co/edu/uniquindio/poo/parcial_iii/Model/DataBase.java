@@ -63,11 +63,11 @@ public class DataBase {
         Pacientes.add(paciente2);
 
         // Initialize sample medicos
-        MedicoGeneral medico1 = new MedicoGeneral("Dr. Carlos Rodriguez", "", "carlosr", "123");
+        MedicoGeneral medico1 = new MedicoGeneral("Dr. Carlos Rodriguez", "", "carlosr", "123","","");
         medico1.setTelefono("3105551234");
         medico1.setEmail("carlos@clinica.com");
 
-        MedicoGeneral medico2 = new MedicoGeneral("Dra. Ana Lopez", "", "anal", "456");
+        MedicoGeneral medico2 = new MedicoGeneral("Dra. Ana Lopez", "", "anal", "456","","");
         medico2.setTelefono("3115555678");
         medico2.setEmail("ana@clinica.com");
 
@@ -75,7 +75,7 @@ public class DataBase {
         medicosgenerales.add(medico2);
 
         // Initialize sample especialista
-        Especialista especialista1 = new Especialista(TipoEspecialidad.CARDIOLOGIA, "Dr. Pedro Martinez", "", "pedrom", "789");
+        Especialista especialista1 = new Especialista(TipoEspecialidad.CARDIOLOGIA, "Dr. Pedro Martinez", "", "pedrom", "789","","");
         especialista1.setTelefono("3125559012");
         especialista1.setEmail("pedro@clinica.com");
 
