@@ -1,29 +1,28 @@
 package co.edu.uniquindio.poo.parcial_iii.Model;
 
-import javafx.util.Builder;
-
 import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 public abstract class Medico {
-    private String nombre;
-    private String apellido;
-    private String id;
-    private String usuario;
-    private String contrasenia;
-    private ArrayList<Paciente> pacientes;
+    private final String nombre;
+    private final String apellido;
+    private final String id;
+    private final String usuario;
+    private final String contrasenia;
+    private final ArrayList<Paciente> pacientes;
 
-    public Medico(String nombre, String apellido, String ususario, String contrasenia){
+    public Medico(String nombre, String apellido, String usuario, String contrasenia){
         this.nombre = nombre;
         this.apellido = apellido;
         this.id = String.valueOf(UUID.randomUUID());
-        this.usuario = ususario;
+        this.usuario = usuario;
         this.contrasenia = contrasenia;
         this.pacientes = new ArrayList<>();
     }
 
     public String getNombre() {
-        return
+        return nombre;
     }
 
     public String getApellido() {
@@ -32,5 +31,24 @@ public abstract class Medico {
 
     public String getId() {
         return id;
+    }
+
+    public String getUsuario() {
+        return usuario;
+    }
+
+    public String getContrasenia() {
+        return contrasenia;
+    }
+
+    public List<Paciente> getPacientes() {
+        return new ArrayList<>(pacientes);
+    }
+
+    public void agregarPaciente(Paciente paciente) {
+        if (paciente == null) {
+            throw new IllegalArgumentException("El paciente no puede ser nulo");
+        }
+        pacientes.add(paciente);
     }
 }
